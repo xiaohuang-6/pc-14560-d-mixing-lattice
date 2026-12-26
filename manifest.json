@@ -1,0 +1,31 @@
+{
+  "file_count": 24,
+  "files": {
+    "LICENSE": "f9b86b8ca4c0a91e7e7aa1c1f6f6a0c5d30b941919dd500bde04b43a61094bd9",
+    "LICENSE-PROSE": "42518a1d71f0335c3d0cbae702dcb2739903654d61e9c831d46aba49433853d5",
+    "README.md": "ec8f81993f23c4c25ce2f4ec4f1ac4a453024b2ca659fe0f73b714aa89e45098",
+    "check_output.txt": "3f4a583546bf3d6a3962ba04a98a2f650f592d4066f68a036ed09e5fb9aa84ce",
+    "data/arb_kernels_asymptotics.json": "4da8be2e3b3916dd81f2236441d16e6478061a835085b7100c79d59a822c3ed7",
+    "data/coupled_kmatrix_uncertainty.json": "dc92f5291be99f5c20388aad70234582aa4a1d63385a597c702fe90c5425daf0",
+    "data/errata_ledger.json": "456ddda91ff20ed81101b4a80f313839a0aad6db51397c74bc17d1f79af61535",
+    "data/fv_and_inverse_problem.json": "3874699db1ca0727e9b797e4e3365dac6340c872c05520abb1d01854c14d607d",
+    "data/hlt_cpp_results.json": "21b98dedffe2588a1dbae585c5c7c12b7f25fc9eabf3e627674fb79c1a61930b",
+    "data/phenom_audit.json": "78c65eed5fd76a21a170c1b7e89c7d1c334d4847a789aa9c8e5b9bcf2a7f3d58",
+    "data/sympy_uspin_renorm.json": "b3848a48d99b985b26d9409e1bfa1c71d78da6fd10bf90116f2bcb8aa4978017",
+    "log.md": "86b68597b4854a3d55a94f487759c5697314e955ea36b4ce05fbc77c8d4d5d4a",
+    "proof.md": "09bcdc85b36e6811d1d8fb43b6ee56e717588c4bebae60230d93d6ea23706cc3",
+    "src/hlt_reconstruct.cpp": "528b611f54258080bfa86fba5f355af0ac78463ecfee1d2291b9036c354ac398",
+    "src/literature_audit.py": "d05513c4342f4c0f27345944db86c6c778ffb52ed764bc8121af4d6ca629c04c",
+    "src/make_manifest.py": "8f077cd5d7518000a8b97b553c7b4f4e24b5b8f104949deb234df1cd9106131f",
+    "src/mod1_uspin_renorm_sympy.py": "ae2c975f73e7d1bb19235bd7ee6a98bf5f4ebad72890e0755923491fcc371837",
+    "src/mod2_kernels_asymptotics_arb.py": "590e90654b0c98380aa2199b3e34db0f38a335fb30978406e3e917e84c23bfa7",
+    "src/mod3_coupled_kmatrix_uncertainty.py": "f97dfd4b8483cdb3cfc042bce1ad2f6ba1f484ec18d300fd5ebec2ac02b46f4f",
+    "src/mod4_fv_and_inverse_problem.py": "b3b22607139eede620eded05f99ac775e89895ba237aa00fedb111fd5f9bc57c",
+    "src/mod5_phenom_audit_and_errata.py": "050b1f24e442c0e6f3a8dcc4bcaa0deabbfffcf5d434d586c6b23c821c12f6cf",
+    "src/tamper_tests.py": "2bc77a6b77d0126d083128467e60572bbc06d48ff8b9a3f5a17573468cf06a05",
+    "trace/events.jsonl": "20da8092df50f84147c8d057395085bfb070dfdf2c34ecc43ee45d605923cf94",
+    "verify.sh": "bebfb112d4976650c5ecddaaf4035278bb3993c752b8e5776f2b36ea1bed0158"
+  },
+  "problem": "PC-014560",
+  "repo": "xiaohuang-6/pc-14560-d-mixing-lattice"
+}

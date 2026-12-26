@@ -1,0 +1,212 @@
+{
+  "alpha_c4_times_sqrt_8": "0.6625327936771080957294403",
+  "chebyshev_uv_divergence_nmin1": {
+    "Lambda_10GeV": {
+      "nmin1_tail_KI_c0": "1.1446e-02",
+      "nmin1_tail_KI_g": "0.0000e+00",
+      "nmin1_tail_KR_c0": "9.3130e-01"
+    },
+    "Lambda_20GeV": {
+      "nmin1_tail_KI_c0": "1.7452e-02",
+      "nmin1_tail_KI_g": "0.0000e+00",
+      "nmin1_tail_KR_c0": "3.1650e+00"
+    },
+    "Lambda_3GeV": {
+      "nmin1_tail_KI_c0": "1.4141e-01",
+      "nmin1_tail_KI_g": "7.7856e-28",
+      "nmin1_tail_KR_c0": "1.6175e+00"
+    },
+    "Lambda_5GeV": {
+      "nmin1_tail_KI_c0": "2.7977e-02",
+      "nmin1_tail_KI_g": "4.2018e-213",
+      "nmin1_tail_KR_c0": "8.7798e-01"
+    }
+  },
+  "dps": 80,
+  "hilbert_transform_checks": {
+    "c0": {
+      "K_R_rational": "0.56431535269709543568464730290456432",
+      "diff_2F1_vs_rational": "1.274e-80",
+      "diff_hilbert_integral_vs_rational": "6.564e-24",
+      "eps": "0.3500000000",
+      "x": "1.700000000"
+    },
+    "c1": {
+      "K_R_rational": "0.61020987930648576987310824538145004",
+      "diff_2F1_vs_rational": "1.996e-80",
+      "diff_hilbert_integral_vs_rational": "8.077e-24",
+      "eps": "0.3500000000",
+      "x": "1.700000000"
+    },
+    "c2": {
+      "K_R_rational": "0.59740003771620227134028470708015607",
+      "diff_2F1_vs_rational": "2.117e-80",
+      "diff_hilbert_integral_vs_rational": "6.700e-24",
+      "eps": "0.3500000000",
+      "x": "1.700000000"
+    },
+    "c3": {
+      "K_R_rational": "0.59346649146698148842722717076872463",
+      "diff_2F1_vs_rational": "2.418e-80",
+      "diff_hilbert_integral_vs_rational": "5.534e-24",
+      "eps": "0.3500000000",
+      "x": "1.700000000"
+    },
+    "c_half_note": {
+      "eps": "0.3500000000",
+      "exact_finite_hilbert_value": "0.617826872129149",
+      "note": "2504.16189 Eq. (5.32) 2F1(1/2, 1; 1/2-s; -eps^2/x^2) hits non-positive integer denominator poles at half-integer s = 1/2, 3/2, 5/2, ... even though the Hilbert transform is smooth and finite.",
+      "x": "1.700000000"
+    },
+    "g": {
+      "K_R_dawson": "0.61737699954451503062232085757088896",
+      "diff_hilbert_integral_vs_dawson": "5.166e-21",
+      "eps": "0.3500000000",
+      "x": "1.700000000"
+    }
+  },
+  "mellin_breit_wigner_2606_28167": {
+    "direct_integral_vs_eq2_diff": "6.563e-11",
+    "eq1_vs_eq2_diff": "7.626e-80",
+    "khat_I_imag": "0.192527523137618206816155041266",
+    "khat_I_real": "0.192550344562149345157075288863",
+    "s": "1.300000000",
+    "sigma": "0.1000000000",
+    "sign_check": "exact match",
+    "w_star": "1.865000000"
+  },
+  "mellin_log_resolution_2609_02239": {
+    "1e-10": {
+      "Delta_omega_over_omega": "0.214315736498",
+      "at_mD_MeV": "399.66456"
+    },
+    "1e-2": {
+      "Delta_omega_over_omega": "1.07157868249",
+      "at_mD_MeV": "1998.3228"
+    },
+    "1e-3": {
+      "Delta_omega_over_omega": "0.714385788327",
+      "at_mD_MeV": "1332.2152"
+    },
+    "1e-4": {
+      "Delta_omega_over_omega": "0.535789341245",
+      "at_mD_MeV": "999.16140"
+    },
+    "1e-5": {
+      "Delta_omega_over_omega": "0.428631472996",
+      "at_mD_MeV": "799.32912"
+    },
+    "1e-6": {
+      "Delta_omega_over_omega": "0.357192894163",
+      "at_mD_MeV": "666.10760"
+    },
+    "1e-8": {
+      "Delta_omega_over_omega": "0.267894670623",
+      "at_mD_MeV": "499.58070"
+    }
+  },
+  "mellin_principal_value_exact": {
+    "direct_integral_vs_closed_diff": "3.101e-14",
+    "eq1_vs_closed_diff": "7.625e-80",
+    "khat_R_imag": "0.192431768936780479117919085274",
+    "khat_R_real": "-0.192395531548879615265916930753"
+  },
+  "mellin_singular_values_2609_02239": [
+    {
+      "abs_lambda_s": "1.77245385090551602729816748334",
+      "s": "0"
+    },
+    {
+      "abs_lambda_s": "1.11894608058304025818134465147",
+      "s": "0.500000"
+    },
+    {
+      "abs_lambda_s": "0.325224864910996599161206630912",
+      "s": "1.30000"
+    },
+    {
+      "abs_lambda_s": "0.000973081127265165467591194495930",
+      "s": "5.00000"
+    },
+    {
+      "abs_lambda_s": "3.77753211285010898990840189157e-7",
+      "s": "10.0000"
+    }
+  ],
+  "module": "mod2_kernels_asymptotics_arb",
+  "rescaling_alphas": {
+    "c0": {
+      "alpha": "1.000000000000000000000000000000000000000",
+      "half_mass_residual": "1.002e-79",
+      "scaled_peak_delta_at_0": "0.318309886183790671537767526745"
+    },
+    "c1": {
+      "alpha": "0.4416107917053283810973711019801333811785",
+      "half_mass_residual": "9.699e-80",
+      "scaled_peak_delta_at_0": "0.281138161690513533091032462095"
+    },
+    "c2": {
+      "alpha": "0.3249842362185033341039560641305660249521",
+      "half_mass_residual": "1.423e-79",
+      "scaled_peak_delta_at_0": "0.275855187312634502354766310015"
+    },
+    "c4": {
+      "alpha": "0.2342407155837754557275621395388442870816",
+      "half_mass_residual": "9.488e-80",
+      "scaled_peak_delta_at_0": "0.272680724176754275404315976040"
+    },
+    "g": {
+      "alpha": "0.6744897501960817432022270145413071853869",
+      "half_mass_residual": "4.217e-81",
+      "scaled_peak_delta_at_0": "0.269082479050617524363729298506"
+    }
+  },
+  "small_epsilon_asymptotics": {
+    "c0": {
+      "c1_I_exact_UV_tail": "-0.3071168814624432",
+      "c1_I_obs_eps_1e-4": "-0.307100335388",
+      "c1_R_exact_minus_half_rhoprime": "0.22062422564614885072",
+      "c1_R_obs_eps_1e-4": "0.220607366195",
+      "scaling_I": "O(eps) [c1 != 0]",
+      "scaling_R": "O(eps) [c1 = -rho'(wbar)/2 != 0]"
+    },
+    "c1": {
+      "c1_I": "0",
+      "c1_R": "0",
+      "c2_I_exact": "-0.1654681692346116380371673",
+      "c2_I_obs_eps_1e-3": "-0.16531971233",
+      "c2_R_exact_equals_c2_R_g": "0.1686046193046002582054411",
+      "c2_R_obs_eps_1e-3": "0.16840253464",
+      "c3_I_exact_UV_tail": "0.148543047874644",
+      "c3_I_obs_eps_1e-3": "0.14845691",
+      "c3_R_obs_eps_1e-3": "-0.20208466",
+      "c3_R_obs_eps_2e-3": "-0.201930632",
+      "scaling_I": "O(eps^2) + O(eps^3) [c1=0, c3!=0]",
+      "scaling_R": "O(eps^2) + O(eps^3) [c1=0, c2^R,c1 = c2^R,g]"
+    },
+    "c2": {
+      "c1_I": "0",
+      "c1_R": "0",
+      "c2_I_exact": "-0.05515605641153721267905576",
+      "c2_I_obs_eps_1e-3": "-0.05515602771",
+      "c2_R_exact_equals_c2_R_g_over_3": "0.05620153976820008606848037",
+      "c2_R_obs_eps_1e-3": "0.05620148839",
+      "scaling_I": "O(eps^2) [c1=0, c2 = rho''/(4(2s-1))]",
+      "scaling_R": "O(eps^2) [c1=0, c2 = c2^R,g/(2s-1)]"
+    },
+    "g": {
+      "c1_I": "0e-60",
+      "c2_I_err": "5.175e-41",
+      "c2_I_exact": "-0.165468169234611638037167276855",
+      "c2_R_err": "1.028e-40",
+      "c2_R_exact": "0.168604619304600258205441114812"
+    },
+    "threshold_nonanalyticity": {
+      "c0_sqrt_eps_coeff": "0.353553390593273762200422181052",
+      "gaussian_sqrt_eps_coeff": "0.205544739665614638084151192651",
+      "note": "If target energy wbar sits at a 2-body threshold (e.g. K Kbar or eta eta), hat_I(wbar, eps) scales as sqrt(eps), violating the analytic power series Eq. (5.26) of 2504.16189.",
+      "verified_diff": "1.963e-21"
+    }
+  },
+  "status": "PASS"
+}

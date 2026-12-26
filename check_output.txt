@@ -1,0 +1,28 @@
+=== PC-014560 DETERMINISTIC VERIFICATION ===
+[1/5] Pure-stdlib errata ledger validation
+ERRATA_LEDGER_VALIDATED=20/20 major=6 moderate=7 minor=7
+[2/5] Verify committed certified data schemas and quantitative invariants
+DATA_SCHEMA_AND_INVARIANTS=PASS
+[3/5] Check Python bytecode and clean repo hygiene
+PYC_COUNT=0
+[4/5] Full ISO C++17 rebuild and byte-identical replay check (if g++ available)
+CPP_REPLAY_BYTE_IDENTICAL=OK
+[5/5] Run 16 adversarial tamper tests
+  REJECTED T01_hamiltonian_sign_flip
+  REJECTED T02_uspin_ckm_unitarity_fail
+  REJECTED T03_fierz_unitary_false_claim
+  REJECTED T04_su4_dim_sum_corrupt
+  REJECTED T05_penguin_trace_leak
+  REJECTED T06_arb_2f1_tolerance_breach
+  REJECTED T07_mellin_bw_mismatch
+  REJECTED T08_c0_linear_R_zeroed
+  REJECTED T09_hadspec_sigma_pole_shift
+  REJECTED T10_uv_exponent_masked
+  REJECTED T11_non_monotonicity_erased
+  REJECTED T12_2606_table_drift
+  REJECTED T13_fv_envelope_factor2_masked
+  REJECTED T14_pdg_pi1800_misfile_hidden
+  REJECTED T15_cpp_hlt_run_count_corrupt
+  REJECTED T16_errata_unverified_flag
+TAMPER_TESTS_REJECTED=16/16
+=== VERIFY_STATUS=PASS ===

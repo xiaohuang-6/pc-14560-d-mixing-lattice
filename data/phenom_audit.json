@@ -1,0 +1,56 @@
+{
+  "module": "mod5_phenom_audit_and_errata",
+  "phenomenology_benchmarks": {
+    "CKM_2506_15584_eq6_2_check": {
+      "neg_lb2_from_unitarity": "1.563e-08+1.764e-08i",
+      "neg_lb2_pub": "1.563e-08+1.764e-08i",
+      "ratio_U2_to_U0": 2033236.4,
+      "ratio_U2_to_U1": 1426.0,
+      "rel_diff": 0.000116
+    },
+    "Gamma_D0_GeV": 1.604221e-12,
+    "HFLAV_2022_in_2504": {
+      "abs_Gamma12_eV": 1.031514e-05,
+      "abs_Gamma12_ueV": 10.3151,
+      "abs_M12_eV": 3.26459e-06,
+      "abs_M12_ueV": 3.2646,
+      "x": 0.00407,
+      "y": 0.00643
+    },
+    "HQE_vs_experiment_gaps": {
+      "x_LO_plus_NLO_1e5": -0.08,
+      "x_cond_2508_16337_pub": 1.27,
+      "x_cond_2508_16337_sum_exact": 1.281,
+      "x_exp_over_x_cond": 330.7,
+      "y_HQE_2506_15584": 3.6e-07,
+      "y_exp_over_y_HQE": 17166.7
+    },
+    "LHCb_2026_2611_26449": {
+      "Delta_Gamma_D_ueV": 19.8282,
+      "Delta_m_D_ueV": 6.7377,
+      "abs_Gamma12_eV": 9.914087e-06,
+      "abs_Gamma12_ueV": 9.9141,
+      "abs_M12_eV": 3.368865e-06,
+      "abs_M12_ueV": 3.3689,
+      "phi2_G_mrad": 19.0,
+      "phi2_M_mrad": 4.0,
+      "x12": 0.0042,
+      "y12": 0.00618
+    }
+  },
+  "status": "PASS",
+  "table1_pdg_2024_audit": {
+    "K1830_quadrature_G_err": 294.109,
+    "K1830_quadrature_M_err": 122.776,
+    "delta_mismatches": [],
+    "highlight_mismatches": [],
+    "jp_mismatches": [
+      {
+        "name": "pi(1800)*",
+        "panel": "0+",
+        "true_JP": "0-"
+      }
+    ],
+    "total_entries": 31
+  }
+}

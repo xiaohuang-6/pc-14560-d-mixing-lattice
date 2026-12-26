@@ -1,0 +1,140 @@
+{
+  "module": "mod1_uspin_renorm_sympy",
+  "section1_hamiltonian_cp": {
+    "cp_conserving_G2_minus_G1_exact": "-2*Gamma_12r",
+    "cp_conserving_m2_minus_m1_exact": "-2*M_12r",
+    "cp_even_rho_negative_verified": true,
+    "erratum_2504_eq2_10_sign_flip": "2504.16189 Eq. (2.10) prints m_2 - m_1 = +2 M_12 and Gamma_2 - Gamma_1 = +2 Gamma_12, but Eqs. (2.3)/(2.8)-(2.9) with p=q give m_2 - m_1 = -2 M_12 and Gamma_2 - Gamma_1 = -2 Gamma_12.",
+    "erratum_2504_eq2_18_index_swap": "2504.16189 Eq. (2.18) prints (M - i Gamma/2)_{12} = -(1/2m_D) M_{D^0->Dbar^0}; the matrix element <Dbar^0|H_eff|D^0> is index (2,1), equal to (1,2) only in the CP-conserving limit.",
+    "kramers_kronig_signs_verified": true,
+    "q_over_p_sq_exact": "(I*conjugate(Gamma_12) - 2*conjugate(M_12))/(I*Gamma_12 - 2*M_12)",
+    "rephasing_invariance_verified": true,
+    "time_ordering_half_cancellation_verified": true
+  },
+  "section2_uspin_ckm": {
+    "Uspin_Gamma0_taylor": "4*c0 + 2*c2*eps_U**2 + 2*d2*eps_U**2",
+    "Uspin_Gamma1_taylor": "-2*c1*eps_U - 2*c3*eps_U**3",
+    "Uspin_Gamma2_taylor": "2*c2*eps_U**2 - 2*d2*eps_U**2",
+    "cf_dcs_prefactor_identity_zero": true,
+    "erratum_2504_eq2_41_sign_diff_Gamma": "-Gamma_dd*lambda_d**2 + Gamma_dd*lambda_s**2 + Gamma_ss*lambda_d**2 - Gamma_ss*lambda_s**2",
+    "erratum_2504_eq2_41_sign_diff_M": "2*M_db*lambda_d**2 - 2*M_db*lambda_s**2 - M_dd*lambda_d**2 + M_dd*lambda_s**2 - 2*M_sb*lambda_d**2 + 2*M_sb*lambda_s**2 + M_ss*lambda_d**2 - M_ss*lambda_s**2",
+    "fixed_2504_eq2_41_exact_zero": true,
+    "note_2504_eq2_41_fix": "Replace (lambda_d - lambda_s) with (lambda_s - lambda_d) in Eq. (2.41), OR flip the sign of Gamma_1 -> Gamma_ss - Gamma_dd and M_1 -> M_ss - M_dd + 2(M_db - M_sb).",
+    "split_even_identity_exact": true,
+    "verify_2506_eq6_1_exact_zero": true
+  },
+  "section3_dirac_fierz_su4": {
+    "C_eigenvalues": {
+      "O1_minus": -1,
+      "O2_minus": 1,
+      "basis_signs": {
+        "A0": 1,
+        "P": 1,
+        "S": 1,
+        "T01": -1,
+        "Tt01": -1,
+        "V0": -1
+      }
+    },
+    "M_H_M_diag": [
+      "1",
+      "37/4",
+      "5/16",
+      "1/4",
+      "4"
+    ],
+    "M_is_involution": true,
+    "M_is_unitary": false,
+    "M_minus_verified": [
+      [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-1/2",
+        "-1/4",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-3",
+        "1/2",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "2"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "1/2",
+        "0"
+      ]
+    ],
+    "M_plus_verified": [
+      [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-1/2",
+        "-1/4",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-3",
+        "1/2",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "-2"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "-1/2",
+        "0"
+      ]
+    ],
+    "chiral_eq_3_24_row5_Ominus_sign_error": true,
+    "erratum_2504_eq3_24_O5_minus_sign": "Line 187 prints 2(RL - LR) for O_{SP-PS}, whereas true O_{SP-PS} = 2(LR - RL) = -2(RL - LR).",
+    "erratum_2504_eq3_25_Q1_Q2_swapped_and_indices": "Q_1 and Q_2 swapped AND subscript printed _{uq}^{cq'} instead of _{qu}^{cq'}.",
+    "erratum_2504_eq3_26_Q3_Q4_factor": "Q_3 and Q_4 include spurious 1/16 prefactor; exact Fierz gives Q_3 = sum_q Q_2^{qbar q}, Q_4 = sum_q Q_1^{qbar q}.",
+    "erratum_2504_eq3_26_Q5_wrong_ops": "Q_5 prints O_1^pm (RR/LL) instead of O_4^+ = O_{VV-AA} and O_4^- = O_{VA-AV} (LR/RL).",
+    "note_2504_eq3_26_Q6_consistent_with_true_SPPS": "With true O_{SP-PS} = 2(LR - RL), line 208 Q_6 = -1/8 [(O_5^+)_S - (O_5^+)_A + (O_5^-)_AS - (O_5^-)_SA]_{uq}^{cq} reproduces (LR_V)_tilde = -2 (RL_S)_F exactly.",
+    "su4_dim_sum": 256,
+    "su4_general_Nf_identity_verified": true,
+    "trace_Qss_plus_Qdd_nonzero": 2,
+    "traceless_Qss_minus_Qdd_all_4_contractions_zero": true
+  },
+  "section4_correlator_parity": {
+    "erratum_2504_eq5_43": "reconstruction.tex line 361 prints 2 m_P L^6 delta(omega - E_n^P) instead of 2 m_D L^6 (2pi) delta(omega - E_n^P).",
+    "fv_to_iv_normalization_exact": true,
+    "parity_separation_pD_zero_exact": true
+  },
+  "status": "PASS",
+  "sympy_version": "1.14.0"
+}

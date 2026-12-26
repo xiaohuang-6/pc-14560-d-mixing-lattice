@@ -1,0 +1,211 @@
+{
+  "count": 20,
+  "entries": [
+    {
+      "correction": "Set Delta m_D = m_2 - m_1 = -2 M_12 and Delta Gamma_D = Gamma_2 - Gamma_1 = -2 Gamma_12 (or swap definitions to m_1 - m_2 and Gamma_1 - Gamma_2, as in arXiv:2506.15584).",
+      "id": "E1",
+      "literal_verified": true,
+      "location": "sections/mixing.tex:L102",
+      "severity": "moderate",
+      "source": "2504.16189 (JHEP 07 (2025) 229)",
+      "summary": "With |D_1> = p|D^0> + q|Dbar^0> and |D_2> = p|D^0> - q|Dbar^0> in Eqs. (2.3)/(2.8)-(2.9) and p=q in the CP-conserving limit, the eigenvalues are m_1 - i Gamma_1/2 = m_D + M_12 - i(Gamma_D + Gamma_12)/2 and m_2 - i Gamma_2/2 = m_D - M_12 - i(Gamma_D - Gamma_12)/2, giving m_2 - m_1 = -2 M_12 and Gamma_2 - Gamma_1 = -2 Gamma_12 (opposite sign to Eq. (2.10)).",
+      "verification_method": "SymPy exact 2x2 Hamiltonian check (src/mod1_uspin_renorm_sympy.py)"
+    },
+    {
+      "correction": "Replace subscript _{12} with _{21} for general CP-violating amplitudes (or explicitly state CP conservation).",
+      "id": "E2",
+      "literal_verified": true,
+      "location": "sections/mixing.tex:L142",
+      "severity": "moderate",
+      "source": "2504.16189 (JHEP 07 (2025) 229)",
+      "summary": "Eq. (2.18) equates the (1,2) matrix element <D^0|H_eff|Dbar^0> to -(1/2m_D) M_{D^0->Dbar^0}. Because M_{D^0->Dbar^0} is proportional to <Dbar^0|T|D^0>, it matches the (2,1) entry M_{12}^* - (i/2) Gamma_{12}^*, which equals the (1,2) entry only when CP is conserved.",
+      "verification_method": "SymPy matrix-element & rephasing check (src/mod1_uspin_renorm_sympy.py)"
+    },
+    {
+      "correction": "Replace (lambda_d - lambda_s) by (lambda_s - lambda_d) in Eq. (2.41), or equivalently negate Gamma_1 -> Gamma_ss - Gamma_dd and M_1 -> M_ss - M_dd + 2(M_db - M_sb).",
+      "id": "E3",
+      "literal_verified": true,
+      "location": "sections/mixing.tex:L316",
+      "severity": "major",
+      "source": "2504.16189 (JHEP 07 (2025) 229)",
+      "summary": "Substituting lambda_b = -(lambda_d + lambda_s) and the definitions of xi_{2,1,0} (Eqs. 2.42-2.44) into Eq. (2.41) leaves a nonzero residual (lambda_s^2 - lambda_d^2)(Gamma_dd - Gamma_ss) for Gamma_12 and (lambda_s^2 - lambda_d^2)(M_dd - M_ss + 2(M_sb - M_db)) for M_12, failing to reproduce sum_{i,j} lambda_i lambda_j xi_{ij}.",
+      "verification_method": "SymPy exact CKM-unitarity expansion (src/mod1_uspin_renorm_sympy.py)"
+    },
+    {
+      "correction": "Swap to: CF operator Q_i^{sbar d} and DCS operator Q_i^{dbar s}.",
+      "id": "E4",
+      "literal_verified": true,
+      "location": "sections/mixing.tex:L332",
+      "severity": "minor",
+      "source": "2504.16189 (JHEP 07 (2025) 229)",
+      "summary": "Swaps the CF and DCS operator labels relative to Eqs. (2.37)-(2.38), where H_w^CF contains Q_i^{sbar d} and H_w^DCS contains Q_i^{dbar s}.",
+      "verification_method": "Verbatim cross-check against sections/mixing.tex:L274-L278"
+    },
+    {
+      "correction": "Use mu = 0,1,2,3 in Minkowski space (or explicitly note Wick rotation).",
+      "id": "E5",
+      "literal_verified": true,
+      "location": "sections/mixing.tex:L261",
+      "severity": "minor",
+      "source": "2504.16189 (JHEP 07 (2025) 229)",
+      "summary": "Prints Euclidean Lorentz index range mu = 1,...,4 inside a Minkowski-signature section (cf. renormalization.tex footnote 1 using gamma_5 = i gamma^0 gamma^1 gamma^2 gamma^3).",
+      "verification_method": "Verbatim cross-check against sections/renormalization.tex:L59"
+    },
+    {
+      "correction": "Replace 'unitary matrix' with 'involutory matrix' ((M^pm)^2 = I).",
+      "id": "E6",
+      "literal_verified": true,
+      "location": "sections/renormalization.tex:L95",
+      "severity": "minor",
+      "source": "2504.16189 (JHEP 07 (2025) 229)",
+      "summary": "The 5x5 Fierz transformation matrix M^pm satisfies (M^pm)^2 = I (involution) but (M^pm)^dagger M^pm != I (off-diagonal entries -1/4, -3, +-2, +-1/2), so it is not unitary.",
+      "verification_method": "SymPy exact matrix product check (src/mod1_uspin_renorm_sympy.py)"
+    },
+    {
+      "correction": "Flip the minus-branch order to 2(qbar_L q_R)(qbar_R q_L) - 2(qbar_R q_L)(qbar_L q_R) for O_5^- = O_{SP-PS}.",
+      "id": "E7",
+      "literal_verified": true,
+      "location": "sections/renormalization.tex:L187",
+      "severity": "moderate",
+      "source": "2504.16189 (JHEP 07 (2025) 229)",
+      "summary": "With P_{R,L} = (1 +- gamma_5)/2, qbar_L q_R = (S+P)/2 and qbar_R q_L = (S-P)/2, so O_{SP-PS} = 2(qbar_L q_R)(qbar_R q_L) - 2(qbar_R q_L)(qbar_L q_R), opposite in sign to the minus branch of Eq. (3.24) row 5. (The plus branch O_{SS-PP} is exact.)",
+      "verification_method": "Explicit 4x4 Minkowski Weyl-basis Dirac check (src/mod1_uspin_renorm_sympy.py)"
+    },
+    {
+      "correction": "Swap the RHS expressions of Q_1^{qbar q'} and Q_2^{qbar q'} and replace subscript _{uq}^{cq'} with _{qu}^{cq'}.",
+      "id": "E8",
+      "literal_verified": true,
+      "location": "sections/renormalization.tex:L195",
+      "severity": "major",
+      "source": "2504.16189 (JHEP 07 (2025) 229)",
+      "summary": "In lines 195-199, [(O_1^+)_S - (O_1^+)_A - (O_1^-)_S + (O_1^-)_A]/16 = (LL)_F produces the color-mixed operator Q_2, while the +/+/-/- combination produces color-direct Q_1 (Q_1 and Q_2 are swapped). Moreover the subscript printed on lines 197 and 199 is _{uq}^{cq'} instead of _{qu}^{cq'}.",
+      "verification_method": "SymPy full Dirac-color-flavor tensor check (src/mod1_uspin_renorm_sympy.py)"
+    },
+    {
+      "correction": "Remove the spurious 1/16 prefactor in both Q_3 and Q_4.",
+      "id": "E9",
+      "literal_verified": true,
+      "location": "sections/renormalization.tex:L203",
+      "severity": "major",
+      "source": "2504.16189 (JHEP 07 (2025) 229)",
+      "summary": "Lines 203-204 attach a spurious factor of 1/16 to both Q_3 and Q_4. Because the LL current-current operator has Fierz eigenvalue +1, Q_3 = sum_q Q_2^{qbar q} and Q_4 = sum_q Q_1^{qbar q} with unit prefactor.",
+      "verification_method": "SymPy exact LL Fierz check (src/mod1_uspin_renorm_sympy.py)"
+    },
+    {
+      "correction": "Replace O_1^pm with O_4^+ (S,A) and O_4^- (SA,AS): (1/16) sum_q [(O_4^+)_S + (O_4^+)_A + (O_4^-)_SA + (O_4^-)_AS]_{uq}^{cq}.",
+      "id": "E10",
+      "literal_verified": true,
+      "location": "sections/renormalization.tex:L206",
+      "severity": "major",
+      "source": "2504.16189 (JHEP 07 (2025) 229)",
+      "summary": "Q_5 = [ubar_a gamma_mu P_L c_a] sum_q [qbar_b gamma^mu P_R q_b] is an LR operator belonging to O_4^+ = O_{VV-AA} and O_4^- = O_{VA-AV} (with SA/AS projections), NOT to O_1^pm (which contain only RR and LL chiralities). (Line 208 for Q_6 IS exact when using true O_{SP-PS}.)",
+      "verification_method": "Explicit 4x4 chiral-basis check (src/mod1_uspin_renorm_sympy.py)"
+    },
+    {
+      "correction": "Change \\cref{fig:wick_contractions} to \\cref{fig:diags}.",
+      "id": "E11",
+      "literal_verified": true,
+      "location": "sections/correlators.tex:L197",
+      "severity": "minor",
+      "source": "2504.16189 (JHEP 07 (2025) 229)",
+      "summary": "Misdirected figure reference: diagrams (a)-(f) appear in fig:diags (mixing.tex), whereas fig:wick_contractions labels topologies (A)-(D).",
+      "verification_method": "Verbatim cross-check against sections/mixing.tex:L367"
+    },
+    {
+      "correction": "Replace e^{-a omega_0} with e^{-a E_0} at lines 123 and 145.",
+      "id": "E12",
+      "literal_verified": true,
+      "location": "sections/reconstruction.tex:L123",
+      "severity": "minor",
+      "source": "2504.16189 (JHEP 07 (2025) 229)",
+      "summary": "Upper integration limit uses undefined symbol omega_0 instead of lower energy threshold E_0 (same typo repeats at line 145).",
+      "verification_method": "Verbatim cross-check against sections/reconstruction.tex:L112-L115,L167"
+    },
+    {
+      "correction": "Standardize consistently to tau in lines 198 and 234.",
+      "id": "E13",
+      "literal_verified": true,
+      "location": "sections/reconstruction.tex:L234",
+      "severity": "minor",
+      "source": "2504.16189 (JHEP 07 (2025) 229)",
+      "summary": "Mixes dummy variable t with Euclidean time tau in the Mellin-method formulas (also line 198 writes int dt e^{-omega tau} C(tau)).",
+      "verification_method": "Verbatim inspection of sections/reconstruction.tex:L198,L234"
+    },
+    {
+      "correction": "Restrict the O(eps^2) claim to smooth interior points, include O(eps^3) terms for c1, and treat threshold points with sqrt(eps) branch expansions.",
+      "id": "E14",
+      "literal_verified": true,
+      "location": "sections/reconstruction.tex:L289",
+      "severity": "moderate",
+      "source": "2504.16189 (JHEP 07 (2025) 229)",
+      "summary": "80-digit Arb analysis reveals three limits on the claimed expansion and line 323 inheritance: (i) c0 has nonzero linear O(eps) terms in both I (UV tail) and R (c_1^{R,c0} = -rho'(wbar)/2); (ii) c1 has c_1=0 in both I and R, yet possesses nonzero odd O(eps^3) terms (e.g. c_3^{I,c1} != 0 from the x^{-4} tail); (iii) at a two-body threshold wbar = 2m, hat_rho^I scales non-analytically as sqrt(eps), violating integer-power expansions.",
+      "verification_method": "80-digit Arb/ACB asymptotic certification (src/mod2_kernels_asymptotics_arb.py)"
+    },
+    {
+      "correction": "Replace 2 m_P L^6 delta(omega - E_n^P(L)) with 2 m_D L^6 (2 pi) delta(omega - E_n^P(L)).",
+      "id": "E15",
+      "literal_verified": true,
+      "location": "sections/reconstruction.tex:L361",
+      "severity": "moderate",
+      "source": "2504.16189 (JHEP 07 (2025) 229)",
+      "summary": "Prints mass m_P instead of m_D and omits the factor (2 pi) needed for consistency with Eqs. (4.3)-(4.4) (C_L(tau) = int d omega/(2 pi) e^{-omega tau} rho_L(omega)).",
+      "verification_method": "SymPy/dimensional check vs Eqs. (4.3)-(4.4) (src/mod1_uspin_renorm_sympy.py)"
+    },
+    {
+      "correction": "Move pi(1800)* from the J^P = 0^+ panel to the J^P = 0^- panel.",
+      "id": "E16",
+      "literal_verified": true,
+      "location": "sections/reconstruction.tex:L391",
+      "severity": "moderate",
+      "source": "2504.16189 (JHEP 07 (2025) 229)",
+      "summary": "Lists the pseudoscalar resonance pi(1800) (I^G(J^{PC}) = 1^-(0^{-+})) inside the scalar J^P = 0^+ left panel of Table 1.",
+      "verification_method": "PDG 2024 table audit (src/mod5_phenom_audit_and_errata.py)"
+    },
+    {
+      "correction": "Replace denominator 8 pi omega with 16 pi omega^2 (or HadSpec's omega^2 for 2k/omega) and explicitly specify s_norm = 4 m_K^2 for the rounded parameters a..h.",
+      "id": "E17",
+      "literal_verified": true,
+      "location": "sections/reconstruction.tex:L483",
+      "severity": "major",
+      "source": "2504.16189 (JHEP 07 (2025) 229)",
+      "summary": "sqrt(lambda)/(8 pi omega) = q_cm/(4 pi) has mass dimension +1 (growing as omega/(8 pi)), missing a factor 1/(2 omega) relative to dimensionless Lorentz-invariant phase space xi_i sqrt(lambda)/(16 pi omega^2) (and differing from HadSpec 1708.06667's 2 k_i/omega). With T(s) ~ 1/s this gives O(1/omega^3), contradicting line 554's O(1/omega^4) claim; lines 530-542 also omit s_norm = (2 m_K)^2 = 4 m_K^2.",
+      "verification_method": "Pole reproduction vs 1708.06667 SupplementalMaterial & UV scaling test (src/mod3_coupled_kmatrix_uncertainty.py)"
+    },
+    {
+      "correction": "Replace the condition eps L in [3,4] with m_env L in [3,4] (roughly eps L in [6,8], L = 12-16 fm at eps = 100 MeV).",
+      "id": "E18",
+      "literal_verified": true,
+      "location": "sections/reconstruction.tex:L569",
+      "severity": "major",
+      "source": "2504.16189 (JHEP 07 (2025) 229)",
+      "summary": "By the exact Cauchy-pole finite-volume formula (arXiv:2606.14349), the two-pion envelope rate at w* = m_D = 1864.84 MeV, eps = 100 MeV is m_env = (1/2) Im sqrt((m_D + i eps)^2 - 4 m_pi^2) = 50.3 MeV ~= 0.503 eps (NOT eps). Thus eps L in [3,4] (L = 6-8 fm) gives exp(-m_env L) = 0.217-0.133, whereas m_env L in [3,4] requires L = 11.8-15.7 fm (~7.6x spatial volume L^3).",
+      "verification_method": "Exact unequal-mass Cauchy-pole derivation & 2606.14349 benchmark (src/mod4_fv_and_inverse_problem.py)"
+    },
+    {
+      "correction": "Replace M -> |Delta| (L441), depedence -> dependence (L524), and eq:kernel_condition_I,eq:kernel_condition_R -> eq:kernels (L563).",
+      "id": "E19",
+      "literal_verified": true,
+      "location": "sections/reconstruction.tex:L441",
+      "severity": "minor",
+      "source": "2504.16189 (JHEP 07 (2025) 229)",
+      "summary": "Three minor editorial defects in reconstruction.tex: L441 writes 'M' instead of '|Delta| = |M - m_D|'; L524 misspells 'dependence' as 'depedence'; L563 cites eq:kernel_condition_I,eq:kernel_condition_R instead of eq:kernels.",
+      "verification_method": "Verbatim inspection of sections/reconstruction.tex:L441,L524,L563"
+    },
+    {
+      "correction": "Restrict Eq. (5.32) explicitly to integer s >= 0 (or provide the regularized analytic continuation for half-integer s).",
+      "id": "E20",
+      "literal_verified": true,
+      "location": "sections/reconstruction.tex:L317",
+      "severity": "moderate",
+      "source": "2504.16189 (JHEP 07 (2025) 229)",
+      "summary": "Formula is exact to <1e-70 for non-negative integer s = 0,1,2,3,... (verified against closed rational forms and direct Hilbert integrals), but hits non-positive integer poles in the third parameter c = 1/2 - s for half-integer s = 1/2, 3/2, ... even though the Hilbert transform of delta_eps^{cs} remains smooth and finite.",
+      "verification_method": "80-digit Arb/ACB Hilbert-transform check (src/mod2_kernels_asymptotics_arb.py)"
+    }
+  ],
+  "problem": "PC-014560",
+  "severity_counts": {
+    "major": 6,
+    "minor": 7,
+    "moderate": 7
+  }
+}
