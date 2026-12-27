@@ -33,7 +33,24 @@ def main() -> None:
         assert e["literal_verified"] is True, f"Unverified erratum {eid}"
 
     assert data["severity_counts"] == sev_counts, f"Severity counts mismatch: {sev_counts}"
-    print(f"ERRATA_LEDGER_VALIDATED={len(entries)}/{len(entries)} major={sev_counts['major']} moderate={sev_counts['moderate']} minor={sev_counts['minor']}")
+    refs = data.get("suggested_refinements", [])
+    assert isinstance(refs, list), "suggested_refinements must be a list"
+    assert data.get("suggested_refinement_count", len(refs)) == len(refs), "suggested_refinement_count mismatch"
+    ref_ids = []
+    for r in refs:
+        missing = REQUIRED_KEYS - set(r.keys())
+        assert not missing, f"{r.get('id')} missing keys: {missing}"
+        rid = r["id"]
+        assert rid not in seen, f"Duplicate id across errata/refinements: {rid}"
+        seen.add(rid)
+        assert r["severity"] == "suggested_refinement", f"Invalid refinement severity for {rid}"
+        assert r.get("status") == "withdrawn_as_erratum_offered_as_suggested_refinement", f"Unexpected status for {rid}"
+        assert r.get("reason_withdrawn"), f"Missing reason_withdrawn for {rid}"
+        assert r["source"] and r["location"] and r["summary"] and r["correction"], f"Blank field in {rid}"
+        assert r["literal_verified"] is True, f"Unverified refinement {rid}"
+        ref_ids.append(rid)
+    ref_tag = f" suggested_refinements={len(refs)}" + (f" (withdrawn_from_errata={','.join(ref_ids)})" if ref_ids else "")
+    print(f"ERRATA_LEDGER_VALIDATED={len(entries)}/{len(entries)} major={sev_counts['major']} moderate={sev_counts['moderate']} minor={sev_counts['minor']}{ref_tag}")
 
 
 if __name__ == "__main__":

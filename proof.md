@@ -1,4 +1,4 @@
-# PC-014560: Exact Mixing/Renormalization Proofs, Certified Smearing-Kernel Asymptotics, Finite-Volume Envelope Theorem, Coupled $K$-Matrix $\epsilon \to 0$ Uncertainty Budgets, and ISO C++17 HLT Reconstruction
+# PC-014560: Exact Mixing/Renormalization Proofs, Certified Smearing-Kernel Asymptotics, Finite-Volume Envelope Analysis (arXiv:2606.14349), Coupled $K$-Matrix $\epsilon \to 0$ Uncertainty Budgets, and ISO C++17 HLT Reconstruction
 
 **Classification:** `partial result` (advancing the open analytical and computational core of PC-014560; no new gauge configurations, lattice four-point correlators, or first-principles $\Gamma_{12}$ predictions are claimed).
 
@@ -8,12 +8,12 @@
 
 ## 1. Executive Summary of Verified Results
 
-This contribution delivers five coupled direct-physics modules plus a zero-dependency ISO C++17 solver and a 20-entry verbatim primary-source errata ledger (`E1`–`E20`, 6 major, 7 moderate, 7 minor):
+This contribution delivers five coupled direct-physics modules plus a zero-dependency ISO C++17 solver, 19 verbatim-verified primary-source errata (`E1`–`E17`, `E19`–`E20`: 5 major, 7 moderate, 7 minor), and 1 withdrawn entry offered as a suggested refinement (`E18`, formerly listed as a major erratum):
 
 1. **Exact SymPy proofs (`src/mod1_uspin_renorm_sympy.py`):** Verified the $2\times 2$ non-Hermitian Hamiltonian $\mathbf{M} - \frac{i}{2}\mathbf{\Gamma}$, flavor-phase rephasing invariance, CP-conserving sign convention ($\mathrm{CP}|D^0\rangle = -|\bar D^0\rangle$), CKM/U-spin multiplet decomposition ($\lambda_d + \lambda_s + \lambda_b = 0$), $\mathcal{O}(\varepsilon_U^2)$ vanishing of $\Gamma_2$, split-even propagator identity, explicit $4\times 4$ Minkowski Weyl-basis Dirac Fierz matrix $\boldsymbol{M}^\pm$ (proving involution, **not** unitarity), $SU(4)$ dimension sum $256$, $SU(4)_L\times SU(4)_R$ chiral decomposition, exact tracelessness (zero penguin mixing) of $Q_\pm^{\bar s s} - Q_\pm^{\bar d d}$, $C$-eigenvalues of $O_1^-, \boldsymbol{O}_2^-$, and caught major errata in `arXiv:2504.16189` Eqs. (2.41) and (3.25)–(3.26) (`E3`, `E8`, `E9`, `E10`).
 2. **80-digit Arb/ACB kernel & asymptotic certifications (`src/mod2_kernels_asymptotics_arb.py`):** Certified half-mass rescaling factors $\alpha_{\sf x}$, exact closed-form rational Hilbert transforms $\mathcal{K}_\epsilon^{\mathrm{R},{\sf c}s}$ matching ${}_2F_1(\frac{1}{2},1;\frac{1}{2}-s;-\epsilon^2/x^2)$ to $\le 2.42\times 10^{-80}$ and direct holomorphic Hilbert integrals to $\le 8.08\times 10^{-24}$ (plus Dawson Gaussian to $5.17\times 10^{-21}$), exact small-$\epsilon$ asymptotics ($\mathcal{O}(\epsilon)$ for ${\sf c}0$, nonzero odd $\mathcal{O}(\epsilon^3)$ for ${\sf c}1$, and non-analytic $\sqrt{\epsilon}$ at two-body thresholds — refining `E14`), `arXiv:2606.28167` Breit–Wigner Mellin transform (`7.63e-80` identity, `6.56e-11` direct integral), a **new closed-form principal-value Mellin transform** (`7.63e-80` identity, `3.10e-14` direct integral), `arXiv:2609.02239` Mellin resolution bounds, and Chebyshev `n_min >= 1` UV divergence.
-3. **Coupled 3-channel ($\pi\pi, K\bar K, \eta\eta$) $K$-matrix & $\epsilon\to 0$ uncertainty budget (`src/mod3_coupled_kmatrix_uncertainty.py`):** Cracked the omitted `arXiv:1708.06667` normalization $s_{\mathrm{norm}} = (2 m_K)^2 = 4 m_K^2$, reproducing both the Sheet-I $\sigma$ pole ($a_t E = 0.13198$ vs pub $0.13197(72)$; $|g| = [0.0941, 0.1560, 0.0551]$ vs pub $[0.0942, 0.1561, 0.0551]$) and the Sheet-II $f_0$ pole ($a_t E = 0.21308 - \frac{i}{2}\,0.03909$ vs pub $0.2131 - \frac{i}{2}\,0.0391$; $|g| = [0.1666, 0.2058, 0.0770]$ vs pub $[0.167, 0.206, 0.077]$); caught the dimensional/UV discrepancy in `2504.16189` Eq. (5.45) (`E17`, $1/\omega^3$ vs $1/\omega^4$); identified **16/24** non-monotonic $\epsilon$-trajectories (quantifying the settled finding in `2504.16189` Sec. 5.4); and quantified $\epsilon\to 0$ extrapolation errors in both the $K$-matrix model (up to $+215\%$ overshoot at $\bar\omega=3.1 m_\pi, \epsilon_{\min}=0.50 m_\pi$) and a physical-mass PDG 2024 multi-resonance benchmark (`-10.7%` to `-38.4%` in $J^P=0^-$, **3–5$\times$ larger than inter-kernel spread**).
-4. **Finite-volume envelope theorem & inverse-problem benchmarks (`src/mod4_fv_and_inverse_problem.py`, `src/hlt_reconstruct.cpp`):** Reproduced all **15/15** published rows of `arXiv:2606.14349` Table `tab:rho-A-vs-B` to $\le 0.23\%$; derived the exact unequal-mass two-body Cauchy-pole envelope $m_{\mathrm{env}} = \mathrm{Im}\,p_\kappa$ for neutral $D$ mixing and proved a **factor-of-2 correction to `2504.16189` line 569** (`E18`: at $m_D = 1864.84$ MeV, $\epsilon = 100$ MeV, $\pi\pi$ has $m_{\mathrm{env}} = 50.568$ MeV $= 0.5057\,\epsilon$, so $L = 6$–$8$ fm yields $e^{-m_{\mathrm{env}}L} = 0.2149$–$0.1287$ and $m_{\mathrm{env}} L \in [3, 4]$ requires **$L = 11.71$–$15.61$ fm**, a **$7.43\times$** larger spatial volume $L^3$); quantified Mellin–Tikhonov ringing (`+74.6%` at $\alpha = 10^{-4}$, still `-12.4%` at $\alpha = 10^{-16}$ with $2.97\times 10^6$ noise amplification); proved a CPT + Cauchy–Schwarz positivity-transfer bound $|\rho_{D^0\to\bar D^0}(\omega)| \le \rho_{D^0\to D^0}(\omega)$; and executed **120** zero-dependency ISO C++17 HLT Backus–Gilbert reconstructions in 80-bit `long double` Cholesky arithmetic (byte-identical replay verified).
+3. **Coupled 3-channel ($\pi\pi, K\bar K, \eta\eta$) $K$-matrix & $\epsilon\to 0$ uncertainty budget (`src/mod3_coupled_kmatrix_uncertainty.py`):** Cracked the omitted `arXiv:1708.06667` normalization $s_{\mathrm{norm}} = (2 m_K)^2 = 4 m_K^2$, reproducing both the Sheet-I $\sigma$ pole ($a_t E = 0.13198$ vs pub $0.13197(72)$; $|g| = [0.0941, 0.1560, 0.0551]$ vs pub $[0.0942, 0.1561, 0.0551]$) and the Sheet-II $f_0$ pole ($a_t E = 0.21308 - \frac{i}{2}\,0.03909$ vs pub $0.2131 - \frac{i}{2}\,0.0391$; $|g| = [0.1666, 0.2058, 0.0770]$ vs pub $[0.167, 0.206, 0.077]$); caught the dimensional/UV discrepancy in `2504.16189` Eq. (5.45) (`E17`, $1/\omega^3$ vs $1/\omega^4$); identified **16/24** non-monotonic $\epsilon$-trajectories (quantifying the settled finding in `2504.16189` Sec. 5.4); and measured $\epsilon\to 0$ extrapolation errors on both the $K$-matrix model (up to $+215.4\%$ overshoot at $\bar\omega=3.1 m_\pi, \epsilon_{\min}=0.50 m_\pi$) and an **illustrative synthetic multi-resonance model** using PDG 2024 masses/widths with hand-chosen signed Breit–Wigner amplitudes (in the tested $J^P=0^-$ synthetic choice, `-10.2%` to `-38.4%` across the three kernels vs inter-kernel spread `3.1%`–`8.3%`, i.e., `3.1`–`4.6`$\times$ larger; scoped strictly to the tested models and parameters).
+4. **Finite-volume envelope analysis (`arXiv:2606.14349`) & inverse-problem benchmarks (`src/mod4_fv_and_inverse_problem.py`, `src/hlt_reconstruct.cpp`):** Reproduced all **15/15** published rows of `arXiv:2606.14349` Table `tab:rho-A-vs-B` to $\le 0.23\%$; evaluated the finite-volume Cauchy-pole decay rate $m_{\mathrm{env}} = \mathrm{Im}\,p_\kappa$ credited to **Eqs. (60)–(64) of Bresciani, Bruno & Hansen (`arXiv:2606.14349`)** for unequal-mass two-body $D$-mixing channels as a **suggested refinement** (`E18`, withdrawn as a major erratum) to the tentative $\epsilon L \in [3,4]$ target in `2504.16189` Sec. 5.4 ($L \approx 5.92\text{--}7.89\,\mathrm{fm} \approx 6\text{--}8\,\mathrm{fm}$ at $\epsilon = 100$ MeV, explicitly noted there as needing further work: $\pi\pi$ has $m_{\mathrm{env}} = 50.568$ MeV $= 0.5057\,\epsilon$, so $L = 6$–$8$ fm yields $e^{-m_{\mathrm{env}}L} = 0.2149$–$0.1287$ and $m_{\mathrm{env}} L \in [3, 4]$ requires **$L = 11.71$–$15.61$ fm**, a **$7.43\times$** larger spatial volume $L^3$ relative to $6$–$8$ fm); quantified Mellin–Tikhonov ringing (`+74.6%` at $\alpha = 10^{-4}$, still `-12.4%` at $\alpha = 10^{-16}$ with $2.97\times 10^6$ noise amplification); proved a CPT + Cauchy–Schwarz positivity-transfer bound $|\rho_{D^0\to\bar D^0}(\omega)| \le \rho_{D^0\to D^0}(\omega)$; and executed **120** zero-dependency ISO C++17 HLT Backus–Gilbert reconstructions in 80-bit `long double` Cholesky arithmetic (byte-identical replay verified).
 5. **Phenomenological & PDG 2024 audit (`src/mod5_phenom_audit_and_errata.py`):** Verified all 31 rows of `2504.16189` Table 1 (0 $\Delta$ mismatches, 0 highlight mismatches, catching $\pi(1800)^\star$ misfiled in $J^P = 0^+$ as `E16`), cross-checked LHCb Run 1+2+3 (`arXiv:2611.26449`), HFLAV 2022, `arXiv:2506.15584` CKM unitarity factors (`rel_diff = 1.16e-4`), and `arXiv:2508.16337` condensate benchmarks.
 
 ---
@@ -143,7 +143,7 @@ Using the unrounded 8-parameter fit from `arXiv:1708.06667` `SupplementalMateria
 
 The Sheet-II determinant residual is `2.282e-15`. By contrast, `2504.16189` Eq. (5.45) prints $\boldsymbol{\rho}_{ij} = i\delta_{ij}\xi_i\sqrt{\lambda}/(8\pi\omega)$, which has mass dimension $+1$ and produces $\rho(\omega) \propto \omega^{-2.9986}$ for $\mathcal{T}\propto 1/s$, contradicting line 554's $\mathcal{O}(\omega^{-4})$ claim (whereas dimensionless $\xi_i\sqrt{\lambda}/(16\pi\omega^2)$ gives $\omega^{-3.9986}$, **`E17`**).
 
-### 5.2 Non-Monotonicity and $\epsilon\to 0$ Extrapolation Bias (Model & PDG 2024)
+### 5.2 Non-Monotonicity and $\epsilon\to 0$ Extrapolation Bias ($K$-Matrix & Illustrative Synthetic Model)
 
 With the unitarity-consistent 3-channel model (`max rho = 1` at $\omega = 2.0551\,m_\pi$), **16 of 24** $(\bar\omega, {\sf x}, \mathrm{R/I})$ curves display genuine non-monotonic $\epsilon$-dependence (quantitatively confirming the settled remark in `2504.16189` Sec. 5.4, p. 40), e.g., at $\bar\omega = 3.1 m_\pi$, $\hat\rho^{\mathrm{I},{\sf g}}$ rises from `0.02227` to a peak `0.06460` at $\epsilon = 0.50 m_\pi$. Moreover, while ${\sf c}1$ falls between ${\sf c}0$ and ${\sf g}$ in `14/16`–`15/16` points for $\mathrm{I}$, it exits the bracket for $\mathrm{R}$ (`11/16` at `3.1`, `10/16` at `3.5`, `8/16` at `4.0`, `6/16` at `5.0`).
 
@@ -156,7 +156,7 @@ With the unitarity-consistent 3-channel model (`max rho = 1` at $\omega = 2.0551
 
 *(For `3.5`, `emin=0.50` `extrap_bias_I_g_quad = +0.026363`, i.e., `213.3%` of `true_I = 0.012361`.)*
 
-On the physical-mass ($m_D = 1864.84$ MeV) PDG 2024 multi-resonance benchmark with competing signs (`data/coupled_kmatrix_uncertainty.json`), the $J^P = 0^-$ sector ($\eta(1405),\eta(1475),\eta(1760),\pi(1800),X(1835),K(1830),\eta(2225)$) gives:
+As an **illustrative synthetic multi-resonance model** (not a physical QCD prediction or a data-fitted decay amplitude), we also place Breit–Wigner resonances at the physical-mass ($m_D = 1864.84$ MeV) PDG 2024 masses and widths listed in `2504.16189` Table 1 with **hand-chosen signed amplitudes** to mimic destructive interference (`src/mod3_coupled_kmatrix_uncertainty.py`, `data/coupled_kmatrix_uncertainty.json`): for $J^P = 0^-$ ($\eta(1405),\eta(1475),\eta(1760),\pi(1800),X(1835),K(1830),\eta(2225)$) we set amplitudes $[+0.4, -0.3, +0.9, -0.7, +1.0, +0.6, +0.4]$ (plus $+1.5$ for $\eta'(958)$ in the unsubtracted variant, which leaves `I` unchanged to 8 digits at $m_D$), and for $J^P = 0^+$ ($f_0(1500),a_0(1710),f_0(1710),a_0(1950),K_0^*(1950),f_0(2020)$) we set $[+0.4, -0.8, +1.0, -0.7, +0.6, +0.5]$. For the tested $J^P = 0^-$ synthetic model and parameters:
 
 | $\epsilon_{\min}$ [MeV] | ${\sf c}0$ lin err ($\mathrm{I}$) | ${\sf c}1$ quad err ($\mathrm{I}$) | ${\sf g}$ quad err ($\mathrm{I}$) | Inter-kernel spread | ${\sf g}$ quad err ($\mathrm{R}$) |
 |---|---|---|---|---|---|
@@ -165,15 +165,15 @@ On the physical-mass ($m_D = 1864.84$ MeV) PDG 2024 multi-resonance benchmark wi
 | `100` | `-23.5%` | `-30.3%` | `-27.8%` | `6.7%` | `+45.1%` |
 | `150` | `-30.0%` | `-38.4%` | `-36.6%` | `8.3%` | `+56.8%` |
 
-**Critical methodological warning:** At every $\epsilon_{\min}$, the **inter-kernel spread (`3.1%`–`8.3%`) is $3\times$–$5\times$ smaller than the true shared $\epsilon \to 0$ extrapolation bias (`10.7%`–`38.4%`)**. Kernel-to-kernel agreement alone therefore severely underestimates the uncertainty from removing $\epsilon$ when nearby resonances overlap at $\Delta \sim \Gamma \sim \epsilon$. (In the $J^P=0^+$ sector, errors are smaller for $\mathrm{I}$, `-5.5%` to `+10.5%`, yet still `+17.4%`–`+21.0%` for $\mathrm{R}$.)
+**Scoped methodological observation:** Strictly within the tested models and parameters above, the illustrative $J^P = 0^-$ synthetic model produces an inter-kernel spread (`3.1%`–`8.3%`) that is **`3.1`–`4.6`$\times$ smaller** than the corresponding $\epsilon\to 0$ extrapolation errors (`-10.2%` to `-38.4%` across ${\sf c}0$, ${\sf c}1$, ${\sf g}$; `-10.7%` to `-36.6%` for ${\sf g}$ alone). This illustrates that kernel-to-kernel agreement does not automatically bound shared $\epsilon\to 0$ extrapolation bias when overlapping resonances satisfy $\Delta \sim \Gamma \sim \epsilon$ — it does **not** prove the magnitude of the bias for the true QCD spectral density. Indeed, in the tested $J^P = 0^+$ synthetic choice, the $\mathrm{I}$-part errors are smaller (`-5.5%` to `+10.5%` for ${\sf g}$, and at $\epsilon_{\min}=100$ MeV all three kernels lie between `-2.5%` and `+1.9%`, inside the `4.4%` inter-kernel spread), while the $\mathrm{R}$-part ${\sf g}$ errors remain `+17.4%`–`+21.0%`.
 
 ---
 
-## 6. Finite-Volume Envelope Theorem (`E18`) and Inverse-Problem Benchmarks
+## 6. Finite-Volume Envelope Analysis (`arXiv:2606.14349`), Suggested Refinement `E18`, and Inverse-Problem Benchmarks
 
 ### 6.1 Exact Reproduction of `arXiv:2606.14349` Table `tab:rho-A-vs-B`
 
-Evaluating Eq. (17) of Bresciani–Bruno–Hansen (`arXiv:2606.14349`) with Gounaris–Sakurai parameters ($m_\rho/m = 5.0$, $g_{\rho\pi\pi}=6.0$, yielding $f_0 = 14.29286$, $b = -2.721744$), Cauchy kernel $\omega^* = 3m$, and shells $|\boldsymbol n|\le 6$ reproduces **all 15/15** published values to $\le 0.23\%$:
+Evaluating Eq. (25) (`\label{eq:final-result}`) of Bresciani–Bruno–Hansen (`arXiv:2606.14349`) with Gounaris–Sakurai parameters ($m_\rho/m = 5.0$, $g_{\rho\pi\pi}=6.0$, yielding $f_0 = 14.29286$, $b = -2.721744$), Cauchy kernel $\omega^* = 3m$, and shells $|\boldsymbol n|\le 6$ reproduces **all 15/15** published values to $\le 0.23\%$:
 
 | $\sigma/m$ | $mL = 4$ | $mL = 5$ | $mL = 6$ | $mL = 7$ | $mL = 8$ |
 |---|---|---|---|---|---|
@@ -181,11 +181,11 @@ Evaluating Eq. (17) of Bresciani–Bruno–Hansen (`arXiv:2606.14349`) with Goun
 | `0.8` | `-1.609e-4` (`-1.61e-4`) | `+6.146e-5` (`+6.15e-5`) | `+4.905e-5` (`+4.91e-5`) | `+1.941e-5` (`+1.94e-5`) | `-7.711e-6` (`-7.71e-6`) |
 | `1.0` | `-9.844e-5` (`-9.84e-5`) | `+2.973e-5` (`+2.97e-5`) | `+2.480e-5` (`+2.48e-5`) | `+5.354e-6` (`+5.35e-6`) | `-5.036e-6` (`-5.04e-6`) |
 
-We also confirm $m_{\mathrm{env}}(3m, 0.5m) = 0.3294\,m$ (pub `0.33`), $m_{\mathrm{env}}(3m, m) = 0.63355\,m$ (pub `0.63`), $\sigma_{\mathrm{crit}} = 1.6641\,m$ (pub `1.7`), and the non-interacting residue formula vs exact integral at $mL=12$ (`rel_diff = 0.00046`).
+We also confirm the Cauchy-pole envelope values from Eqs. (60)–(64) of `arXiv:2606.14349`: $m_{\mathrm{env}}(3m, 0.5m) = 0.3294\,m$ (pub `0.33`), $m_{\mathrm{env}}(3m, m) = 0.63355\,m$ (pub `0.63`), $\sigma_{\mathrm{crit}} = 1.6641\,m$ (pub `1.7`), and the non-interacting residue formula (Eq. (60)) vs exact integral at $mL=12$ (`rel_diff = 0.00046`).
 
-### 6.2 Unequal-Mass Cauchy-Pole Envelope for $D^0$–$\bar D^0$ Mixing (`E18`, Major)
+### 6.2 Unequal-Mass Evaluation of the `arXiv:2606.14349` Envelope Rate for $D^0$–$\bar D^0$ Mixing (`E18`: Withdrawn as Major Erratum; Suggested Refinement)
 
-For any two-body intermediate state $(m_1, m_2)$ at energy $\omega^* = m_D = 1864.84$ MeV, solving $\sqrt{m_1^2 + p_\kappa^2} + \sqrt{m_2^2 + p_\kappa^2} = \omega^* + i\sigma$ gives the exact pole momentum $p_\kappa = \sqrt{\lambda((\omega^*+i\sigma)^2, m_1^2, m_2^2)}/(2(\omega^*+i\sigma))$, with finite-volume exponential decay rate $m_{\mathrm{eff}} = \min(\mathrm{Im}\,p_\kappa, m_1, m_2)$. At $\sigma = 100$ MeV:
+**Attribution:** The finite-volume exponential decay rate $m_{\mathrm{env}} = \mathrm{Im}\,p_\kappa$ (along with higher-shell scaling $e^{-|\boldsymbol n| m_{\mathrm{env}} L}$, form-factor invariance of the exponent, and saturation at the kinematic scale $e^{-mL}$ once $m_{\mathrm{env}} > m$) was derived by Bresciani, Bruno & Hansen in **Eqs. (60)–(64) of `arXiv:2606.14349`** (and accompanying text), not as a new theorem of this work. Here we simply evaluate that decay rate kinematically for unequal-mass two-body intermediate states $(m_1, m_2)$ at $\omega^* = m_D = 1864.84$ MeV by solving $\sqrt{m_1^2 + p_\kappa^2} + \sqrt{m_2^2 + p_\kappa^2} = \omega^* + i\sigma$, i.e., $p_\kappa = \sqrt{\lambda((\omega^*+i\sigma)^2, m_1^2, m_2^2)}/(2(\omega^*+i\sigma))$, with $m_{\mathrm{eff}} = \min(\mathrm{Im}\,p_\kappa, m_1, m_2)$. At $\sigma = 100$ MeV (with $m_\pi = 139.57$ MeV and $\hbar c = 197.3269804$ MeV$\cdot$fm):
 
 | Channel | $\mathrm{Re}\,p_\kappa$ [MeV] | $m_{\mathrm{env}} = \mathrm{Im}\,p_\kappa$ [MeV] | $m_{\mathrm{env}}/\sigma$ | $L$ [fm] ($m_{\mathrm{eff}}L = 3$) | $L$ [fm] ($m_{\mathrm{eff}}L = 4$) | $L$ [fm] ($e^{-m_{\mathrm{eff}}L}=10^{-2}$) |
 |---|---|---|---|---|---|---|
@@ -197,7 +197,7 @@ For any two-body intermediate state $(m_1, m_2)$ at energy $\omega^* = m_D = 186
 | $\eta\eta$ | `755.358` | `61.720` | `0.6172` | `9.59` | `12.79` | `14.72` |
 | $\pi\eta'$ | `678.285` | `64.178` | `0.6418` | `9.22` | `12.30` | `14.16` |
 
-Because two light pions share $m_D$ equally, $m_{\mathrm{env}} \approx \frac{1}{2}\sigma$, NOT $\sigma$. Thus `2504.16189` line 569's target $\epsilon L \in [3, 4]$ ($L = 6$–$8$ fm at $\epsilon = 100$ MeV) only suppresses the leading envelope to $e^{-m_{\mathrm{env}} L} = 0.2149$–$0.1287$ (**13–21%** before shell multiplicities). Reaching $m_{\mathrm{env}} L \in [3, 4]$ requires **$L = 11.71$–$15.61$ fm**, a **$7.43\times$** increase in spatial volume $L^3$.
+**Status of `E18` (withdrawn as major erratum; suggested refinement):** Sec. 5.4 of `arXiv:2504.16189` (`reconstruction.tex:L569`) states only a *tentative* target — *"A target of $\epsilon L$ between 3 and 4, corresponding to $L \approx 6$-$8$ fm, seems reasonable. Again, future work is required to understand this more reliably"* — and its unit conversion is accurate ($3$–$4\,\hbar c / 100\,\mathrm{MeV} = 5.92$–$7.89\,\mathrm{fm} \approx 6$–$8\,\mathrm{fm}$). We therefore **withdraw `E18` as a major erratum** and offer this observation as a **suggested refinement** for future lattice-volume planning: because two light pions split $m_D$ equally, `arXiv:2606.14349` Eqs. (60)–(64) give $m_{\mathrm{env}} = 50.568\,\mathrm{MeV} = 0.5057\,\epsilon$ (rather than $\epsilon$), so $L = 6$–$8$ fm yields $e^{-m_{\mathrm{env}} L} = 0.2149$–$0.1287$ (**13–21%** before shell multiplicities), whereas reaching $m_{\mathrm{env}} L \in [3, 4]$ ($\epsilon L \approx 5.93$–$7.91$) requires **$L = 11.71$–$15.61$ fm**, a **$7.43\times$** larger spatial volume $L^3$ relative to $6$–$8$ fm.
 
 ### 6.3 ISO C++17 HLT Backus–Gilbert, Mellin–Tikhonov Ringing, and CPT–CS Bound
 
@@ -228,9 +228,9 @@ From `data/phenom_audit.json` (using $\tau_{D^0} = 410.3$ fs, $\Gamma_D = 1.6042
 
 ---
 
-## 8. Summary of 20 Verbatim-Verified Primary-Source Errata (`data/errata_ledger.json`)
+## 8. Summary of 19 Verbatim-Verified Primary-Source Errata and 1 Suggested Refinement (`data/errata_ledger.json`)
 
-All 20 entries target `arXiv:2504.16189` (`JHEP 07 (2025) 229`) and passed literal substring verification (`ERRATA_LEDGER_VALIDATED=20/20`, `major=6, moderate=7, minor=7`):
+All 19 errata (`E1`–`E17`, `E19`–`E20`) target `arXiv:2504.16189` (`JHEP 07 (2025) 229`) and passed literal substring verification (`ERRATA_LEDGER_VALIDATED=19/19`, `major=5, moderate=7, minor=7`). Original IDs are preserved without renumbering after withdrawing `E18` from the errata list in Revision 1:
 
 | ID | Location | Severity | Summary |
 |---|---|---|---|
@@ -251,16 +251,22 @@ All 20 entries target `arXiv:2504.16189` (`JHEP 07 (2025) 229`) and passed liter
 | `E15` | `reconstruction.tex:L361` | moderate | Prints $2m_P L^6 \delta(\omega - E_n^P)$ instead of $2m_D L^6 (2\pi)\delta(\omega - E_n^P)$ |
 | `E16` | `reconstruction.tex:L391` | moderate | Pseudoscalar $\pi(1800)^\star$ ($0^-$) placed in scalar $J^P = 0^+$ Table 1 |
 | `E17` | `reconstruction.tex:L483` | **major** | $\sqrt{\lambda}/(8\pi\omega)$ gives dim $+1$ & $\mathcal{O}(\omega^{-3})$ (contradicting L554); omits $s_{\mathrm{norm}}=4m_K^2$ |
-| `E18` | `reconstruction.tex:L569` | **major** | $\epsilon L \in [3,4]$ ($6$–$8$ fm) yields $e^{-m_{\mathrm{env}}L} = 0.215$–$0.129$; needs $11.71$–$15.61$ fm ($7.43\times$ $L^3$) |
 | `E19` | `reconstruction.tex:L441` | minor | L441 $M\to|\Delta|$, L524 `depedence`, L563 wrong `\cref` |
 | `E20` | `reconstruction.tex:L317` | moderate | ${}_2F_1(\frac{1}{2},1;\frac{1}{2}-s;-\epsilon^2/x^2)$ hits poles at half-integer $s = \frac{1}{2},\frac{3}{2},\dots$ |
+
+**Withdrawn erratum offered as a suggested refinement (`suggested_refinements`, count = 1):**
+
+| ID | Location | Status | Summary |
+|---|---|---|---|
+| `E18` | `reconstruction.tex:L569` | withdrawn as major erratum; **suggested refinement** | Sec. 5.4 gives only a tentative target $\epsilon L \in [3,4]$ (correctly converted to $5.92$–$7.89 \approx 6$–$8$ fm at $\epsilon=100$ MeV) and notes more work is needed. Evaluating $m_{\mathrm{env}} = \mathrm{Im}\,p_\kappa$ from `arXiv:2606.14349` Eqs. (60)–(64) for $\pi\pi$ at $m_D=1864.84$ MeV, $m_\pi=139.57$ MeV, $\epsilon=100$ MeV gives $m_{\mathrm{env}} = 50.568$ MeV $= 0.5057\,\epsilon$, so $L=6$–$8$ fm yields $e^{-m_{\mathrm{env}}L} = 0.2149$–$0.1287$ and $m_{\mathrm{env}}L \in [3,4]$ requires $11.71$–$15.61$ fm ($7.43\times$ $L^3$ relative to $6$–$8$ fm). |
 
 ---
 
 ## 9. Honest Scope & Open Limitations
 
 - Strictly a **partial result** on PC-014560: does not perform lattice QCD Monte Carlo simulations, compute $\Delta C = 1$ four-point correlators, implement non-perturbative RI-SMOM matching, or include 3- and 4-hadron finite-volume Lellouch–Lüscher terms (which remain active below $m_D$).
-- The 3-channel $K$-matrix and PDG 2024 multi-resonance models serve as controlled diagnostic benchmarks for $\epsilon\to 0$ systematics, not ab-initio predictions of the true QCD spectral density $\rho(\omega)$.
+- The 3-channel $K$-matrix model and the **illustrative synthetic multi-resonance model** (PDG 2024 masses/widths with hand-chosen signed Breit–Wigner amplitudes) are controlled diagnostic examples — not ab-initio predictions of the true QCD spectral density $\rho(\omega)$ and not a general proof of the size of the $\epsilon\to 0$ bias outside the specific models and parameters tested.
+- The finite-volume decay rate $m_{\mathrm{env}} = \mathrm{Im}\,p_\kappa$ is credited to Bresciani, Bruno & Hansen (`arXiv:2606.14349`, Eqs. (60)–(64)), not claimed as a new theorem of this work.
 - All `python-flint` Arb balls provide outward-rounded enclosures of the stated expressions; `scipy.integrate.quad` and the C++17 Gauss–Legendre/Cholesky solver are verified by tolerances and byte-identical replay, not interval ODE enclosures.
 
 ---

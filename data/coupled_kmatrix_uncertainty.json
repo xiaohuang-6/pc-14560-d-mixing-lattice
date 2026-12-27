@@ -808,34 +808,7 @@
       "pub_1708_err": 0.00072
     }
   },
-  "model_2504_max_raw_norm": 0.42071443,
-  "model_2504_peak_w_over_mpi": 2.0551,
-  "module": "mod3_coupled_kmatrix_uncertainty",
-  "non_monotonic_cases": [
-    "wbar=3.1_I_c0",
-    "wbar=3.1_I_c1",
-    "wbar=3.1_I_g",
-    "wbar=3.1_R_c1",
-    "wbar=3.1_R_g",
-    "wbar=3.5_I_c0",
-    "wbar=3.5_I_c1",
-    "wbar=3.5_I_g",
-    "wbar=3.5_R_c1",
-    "wbar=3.5_R_g",
-    "wbar=4.0_I_c1",
-    "wbar=4.0_I_g",
-    "wbar=4.0_R_c1",
-    "wbar=4.0_R_g",
-    "wbar=5.0_R_c1",
-    "wbar=5.0_R_g"
-  ],
-  "non_monotonic_cases_count": 16,
-  "phase_space_uv_audit_2504_eq5_45": {
-    "erratum_note": "2504.16189 Eq. (5.45) prints sqrt(lambda)/(8 pi w) (mass dim +1, giving 1/w^3 UV tail for T~1/s) instead of dimensionless sqrt(lambda)/(16 pi w^2) (giving 1/w^4 UV tail as claimed on line 554).",
-    "lorentz_inv_rho_uv_exponent": -3.9986,
-    "pub_rho_uv_exponent": -2.9986
-  },
-  "physical_pdg_2024_benchmark": {
+  "illustrative_synthetic_resonance_model": {
     "JP_0minus_etap_subtracted": {
       "extrapolation_windows": {
         "emin_100MeV": {
@@ -949,7 +922,35 @@
       },
       "true_hat_I_mD": 0.24498888,
       "true_hat_R_mD": -0.15276662
-    }
+    },
+    "model_description": "Illustrative synthetic multi-resonance model using PDG 2024 masses and widths from arXiv:2504.16189 Table 1 with hand-chosen signed Breit-Wigner amplitudes (JP_0plus: [+0.4, -0.8, +1.0, -0.7, +0.6, +0.5]; JP_0minus_etap_subtracted: [+0.4, -0.3, +0.9, -0.7, +1.0, +0.6, +0.4]; JP_0minus_with_etap: adds eta'(958) with +1.5). Results apply strictly to these tested synthetic models and parameters."
+  },
+  "model_2504_max_raw_norm": 0.42071443,
+  "model_2504_peak_w_over_mpi": 2.0551,
+  "module": "mod3_coupled_kmatrix_uncertainty",
+  "non_monotonic_cases": [
+    "wbar=3.1_I_c0",
+    "wbar=3.1_I_c1",
+    "wbar=3.1_I_g",
+    "wbar=3.1_R_c1",
+    "wbar=3.1_R_g",
+    "wbar=3.5_I_c0",
+    "wbar=3.5_I_c1",
+    "wbar=3.5_I_g",
+    "wbar=3.5_R_c1",
+    "wbar=3.5_R_g",
+    "wbar=4.0_I_c1",
+    "wbar=4.0_I_g",
+    "wbar=4.0_R_c1",
+    "wbar=4.0_R_g",
+    "wbar=5.0_R_c1",
+    "wbar=5.0_R_g"
+  ],
+  "non_monotonic_cases_count": 16,
+  "phase_space_uv_audit_2504_eq5_45": {
+    "erratum_note": "2504.16189 Eq. (5.45) prints sqrt(lambda)/(8 pi w) (mass dim +1, giving 1/w^3 UV tail for T~1/s) instead of dimensionless sqrt(lambda)/(16 pi w^2) (giving 1/w^4 UV tail as claimed on line 554).",
+    "lorentz_inv_rho_uv_exponent": -3.9986,
+    "pub_rho_uv_exponent": -2.9986
   },
   "status": "PASS"
 }

@@ -404,19 +404,21 @@ def fit_extrapolation(eps_arr: np.ndarray, y_arr: np.ndarray, model: str) -> flo
 
 
 def pdg_physical_benchmark(alphas: dict[str, float]) -> dict:
-    """Physical-mass (m_D = 1864.84 MeV) multi-resonance + threshold model
-    from 2504.16189 Table 1 PDG 2024 resonances (both J^P = 0+ and J^P = 0- sectors).
-    Quantifies epsilon -> 0 extrapolation uncertainty in relative % at physical
-    eps_min = 30, 50, 100, 150, 200 MeV (with and without eta'(958) subtraction!).
+    """Illustrative synthetic multi-resonance model (m_D = 1864.84 MeV) using
+    masses and widths from 2504.16189 Table 1 (PDG 2024) with hand-chosen signed
+    Breit-Wigner amplitudes (both J^P = 0+ and J^P = 0- sectors).
+    Illustrates epsilon -> 0 extrapolation sensitivity in relative % for these
+    specific synthetic parameters at eps_min = 30, 50, 100, 150 MeV (with and
+    without eta'(958)). Not a physical QCD prediction or general proof.
     """
     mD = 1864.84
     m_pi = 139.57
     m_K = 493.68
     m_eta = 547.86
 
-    # J^P = 0+ representative BW resonances near m_D (energies & widths in MeV, unit amplitudes, alternating signs test!)
+    # J^P = 0+ illustrative synthetic BW resonances near m_D (energies & widths in MeV, hand-chosen signed amplitudes)
     res_0p = [
-        # (name, M, Gamma, amp) — note competing signs test destructive interference (D0->f->Dbar0 has indefinite sign!)
+        # (name, M, Gamma, amp) — hand-chosen signed amplitudes illustrating destructive interference
         ("f0(1500)", 1480.0, 130.0, +0.4),
         ("a0(1710)", 1713.0, 107.0, -0.8),
         ("f0(1710)", 1750.0, 230.0, +1.0),
@@ -424,7 +426,7 @@ def pdg_physical_benchmark(alphas: dict[str, float]) -> dict:
         ("K0*(1950)", 1957.0, 170.0, +0.6),
         ("f0(2020)", 1975.0, 360.0, +0.5),
     ]
-    # J^P = 0- representative BW resonances (with and without narrow eta'(958)!)
+    # J^P = 0- illustrative synthetic BW resonances with hand-chosen signed amplitudes (with and without narrow eta'(958))
     res_0m_no_etap = [
         ("eta(1405)", 1408.7, 50.3, +0.4),
         ("eta(1475)", 1476.0, 96.0, -0.3),
@@ -456,7 +458,16 @@ def pdg_physical_benchmark(alphas: dict[str, float]) -> dict:
         "JP_0minus_with_etap": make_bw_rho(res_0m_with_etap),
     }
 
-    out = {}
+    out = {
+        "model_description": (
+            "Illustrative synthetic multi-resonance model using PDG 2024 masses and widths "
+            "from arXiv:2504.16189 Table 1 with hand-chosen signed Breit-Wigner amplitudes "
+            "(JP_0plus: [+0.4, -0.8, +1.0, -0.7, +0.6, +0.5]; "
+            "JP_0minus_etap_subtracted: [+0.4, -0.3, +0.9, -0.7, +1.0, +0.6, +0.4]; "
+            "JP_0minus_with_etap: adds eta'(958) with +1.5). "
+            "Results apply strictly to these tested synthetic models and parameters."
+        ),
+    }
     for sname, rfn in sectors.items():
         # True unsmeared values at m_D
         true_I = 0.5 * rfn(mD)
@@ -678,7 +689,7 @@ def main() -> None:
             "sampled_R_c1": [round(float(v), 6) for v in c_R["c1"]],
         }
 
-    # Physical-mass PDG 2024 multi-resonance benchmark
+    # Illustrative synthetic multi-resonance model (PDG 2024 masses/widths, hand-chosen signed amplitudes)
     pdg_bench = pdg_physical_benchmark(alphas)
 
     res = {
@@ -696,7 +707,7 @@ def main() -> None:
         "non_monotonic_cases_count": len(non_monotonic_cases),
         "non_monotonic_cases": non_monotonic_cases,
         "benchmarks_wbar": benchmarks,
-        "physical_pdg_2024_benchmark": pdg_bench,
+        "illustrative_synthetic_resonance_model": pdg_bench,
         "status": "PASS",
     }
     out_path.write_text(json.dumps(res, indent=2, sort_keys=True) + "\n")

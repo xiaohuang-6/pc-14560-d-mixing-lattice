@@ -1,5 +1,6 @@
 {
-  "count": 20,
+  "count": 19,
+  "errata_note": "E18 was withdrawn as a major erratum in Revision 1 and moved to suggested_refinements; original IDs E1-E17 and E19-E20 are preserved without renumbering.",
   "entries": [
     {
       "correction": "Set Delta m_D = m_2 - m_1 = -2 M_12 and Delta Gamma_D = Gamma_2 - Gamma_1 = -2 Gamma_12 (or swap definitions to m_1 - m_2 and Gamma_1 - Gamma_2, as in arXiv:2506.15584).",
@@ -172,16 +173,6 @@
       "verification_method": "Pole reproduction vs 1708.06667 SupplementalMaterial & UV scaling test (src/mod3_coupled_kmatrix_uncertainty.py)"
     },
     {
-      "correction": "Replace the condition eps L in [3,4] with m_env L in [3,4] (roughly eps L in [6,8], L = 12-16 fm at eps = 100 MeV).",
-      "id": "E18",
-      "literal_verified": true,
-      "location": "sections/reconstruction.tex:L569",
-      "severity": "major",
-      "source": "2504.16189 (JHEP 07 (2025) 229)",
-      "summary": "By the exact Cauchy-pole finite-volume formula (arXiv:2606.14349), the two-pion envelope rate at w* = m_D = 1864.84 MeV, eps = 100 MeV is m_env = (1/2) Im sqrt((m_D + i eps)^2 - 4 m_pi^2) = 50.3 MeV ~= 0.503 eps (NOT eps). Thus eps L in [3,4] (L = 6-8 fm) gives exp(-m_env L) = 0.217-0.133, whereas m_env L in [3,4] requires L = 11.8-15.7 fm (~7.6x spatial volume L^3).",
-      "verification_method": "Exact unequal-mass Cauchy-pole derivation & 2606.14349 benchmark (src/mod4_fv_and_inverse_problem.py)"
-    },
-    {
       "correction": "Replace M -> |Delta| (L441), depedence -> dependence (L524), and eq:kernel_condition_I,eq:kernel_condition_R -> eq:kernels (L563).",
       "id": "E19",
       "literal_verified": true,
@@ -204,8 +195,24 @@
   ],
   "problem": "PC-014560",
   "severity_counts": {
-    "major": 6,
+    "major": 5,
     "minor": 7,
     "moderate": 7
-  }
+  },
+  "suggested_refinement_count": 1,
+  "suggested_refinements": [
+    {
+      "correction": "When refining finite-volume targets beyond the tentative eps L in [3,4] guideline, incorporate the two-body Cauchy-pole envelope rate m_env = Im p_kappa from Eqs. (60)-(64) of arXiv:2606.14349. For pi pi at m_D = 1864.84 MeV, m_pi = 139.57 MeV, and eps = 100 MeV, m_env L in [3,4] corresponds to L = 11.71-15.61 fm (roughly eps L in [5.93, 7.91]), a 7.43x larger spatial volume L^3 relative to L = 6-8 fm.",
+      "id": "E18",
+      "literal_verified": true,
+      "location": "sections/reconstruction.tex:L569",
+      "previous_severity": "major",
+      "reason_withdrawn": "Sec. 5.4 of arXiv:2504.16189 (reconstruction.tex:L569) states only a tentative target ('A target of eps L between 3 and 4, corresponding to L ~ 6-8 fm, seems reasonable'), with an accurate conversion (3-4 hbar*c / 100 MeV = 5.92-7.89 fm), and explicitly cautions that 'Again, future work is required to understand this more reliably.' Withdrawn as a major erratum and offered as a suggested refinement.",
+      "severity": "suggested_refinement",
+      "source": "2504.16189 (JHEP 07 (2025) 229)",
+      "status": "withdrawn_as_erratum_offered_as_suggested_refinement",
+      "summary": "Applying the finite-volume Cauchy-pole decay rate m_env = Im p_kappa established in Eqs. (60)-(64) of arXiv:2606.14349 (Bresciani, Bruno & Hansen 2026) to the pi pi channel at w* = m_D = 1864.84 MeV (m_pi = 139.57 MeV) and eps = 100 MeV yields m_env = (1/2) Im sqrt((m_D + i eps)^2 - 4 m_pi^2) = 50.568 MeV = 0.5057 eps (rather than eps). At L = 6-8 fm this gives exp(-m_env L) = 0.2149-0.1287, whereas m_env L in [3,4] requires L = 11.71-15.61 fm (7.43x spatial volume L^3 relative to 6-8 fm).",
+      "verification_method": "Unequal-mass kinematic evaluation of arXiv:2606.14349 Eqs. (60)-(64) (src/mod4_fv_and_inverse_problem.py)"
+    }
+  ]
 }

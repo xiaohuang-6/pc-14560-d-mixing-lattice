@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Module 4: Exact finite-volume smeared spectral-density analysis (2606.14349),
-unequal-mass two-body Cauchy-pole envelope theorem for neutral D-meson mixing
-(correcting 2504.16189 line 569 L = 6-8 fm -> 12-16 fm), HLT / Mellin / Chebyshev
-reconstruction comparisons, and Cauchy-Schwarz positivity-transfer bound (PC-014560).
+unequal-mass kinematic evaluation of the arXiv:2606.14349 Eqs. (60)-(64) Cauchy-pole
+decay rate m_env = Im(p_kappa) for neutral D-meson mixing (offered as suggested
+refinement E18 to the tentative eps*L target in 2504.16189 Sec. 5.4, line 569),
+HLT / Mellin / Chebyshev reconstruction comparisons, and Cauchy-Schwarz
+positivity-transfer bound (PC-014560).
 """
 from __future__ import annotations
 
@@ -80,7 +82,7 @@ def verify_2606_14349_table() -> dict:
     max_rel_err = 0.0
     for sig in (0.5, 0.8, 1.0):
         for mL in (4, 5, 6, 7, 8):
-            # Evaluate Eq. (eq:final-result) using contour rotation OR direct oscillatory integration
+            # Evaluate Eq. (25) (eq:final-result) using direct oscillatory integration
             # Direct oscillatory integration via scipy quad weight='sin'/'cos' is super accurate!
             tot = 0.0
             for n2, deg in sorted(mults.items()):
@@ -111,7 +113,7 @@ def verify_2606_14349_table() -> dict:
                 "rel_diff": round(rel_err, 4),
             })
 
-    # Also verify analytic non-interacting Cauchy-pole residue formula Eq. (poles_ni) of 2606.14349
+    # Also verify analytic non-interacting Cauchy-pole residue formula Eqs. (60)-(64) (eq:poles_ni) of 2606.14349
     # Wait: check exact numeric values stated on line 1251 of 2606.14349:
     # "m_env grows from 0.33m at sigma = 0.5m to 0.63m at sigma = m, for omega* = 3m; saturates at m_env > m for sigma >= 1.7m"
     def m_env_eq(w_s: float, sig: float, m: float = 1.0) -> complex:
@@ -162,11 +164,13 @@ def verify_2606_14349_table() -> dict:
 
 
 def dm_mixing_fv_envelope_analysis() -> dict:
-    """Exact unequal-mass 2-body Cauchy-pole envelope m_env = Im(p_kappa)
-    for all leading D0-Dbar0 intermediate channels at w* = m_D = 1864.84 MeV:
+    """Unequal-mass 2-body kinematic evaluation of the finite-volume Cauchy-pole
+    decay rate m_env = Im(p_kappa) from Bresciani, Bruno & Hansen (arXiv:2606.14349,
+    Eqs. (60)-(64)) for leading D0-Dbar0 intermediate channels at w* = m_D = 1864.84 MeV:
       sqrt(m_1^2 + p^2) + sqrt(m_2^2 + p^2) = w* + i * sigma
       => p_kappa = sqrt(lambda((w* + i sigma)^2, m_1^2, m_2^2)) / (2 (w* + i sigma))
-    Compares against 2504.16189 line 569 ("eps L in [3, 4], L ~ 6-8 fm at eps = 100 MeV").
+    Compares with the tentative target in 2504.16189 Sec. 5.4 line 569
+    ("eps L in [3, 4], L ~ 6-8 fm at eps = 100 MeV"; future work noted as needed).
     """
     channels = [
         ("pi_pi", M_PI, M_PI),
@@ -224,7 +228,8 @@ def dm_mixing_fv_envelope_analysis() -> dict:
     return {
         "mD0_MeV": M_D0,
         "channels": table,
-        "correction_to_2504_line569": {
+        "comparison_to_2504_line569_tentative_target": {
+            "credit": "Finite-volume decay rate m_env = Im(p_kappa) credited to Eqs. (60)-(64) of arXiv:2606.14349 (Bresciani, Bruno & Hansen 2026); offered as suggested refinement E18 (withdrawn as a major erratum) to the tentative eps*L target in arXiv:2504.16189 Sec. 5.4 line 569.",
             "sigma_MeV": 100.0,
             "pi_pi_m_env_MeV": round(pk_100.imag, 3),
             "ratio_m_env_over_sigma": round(pk_100.imag / 100.0, 4),
@@ -234,11 +239,13 @@ def dm_mixing_fv_envelope_analysis() -> dict:
             "L_fm_for_m_env_L_eq_4": round(L_req_4, 2),
             "volume_ratio_L3": round((L_req_3 / 6.0)**3, 2),
             "finding": (
-                f"Because a two-pion pair splits energy equally, the Cauchy pole lies at "
-                f"Im(p_kappa) = {pk_100.imag/100.0:.4f}*sigma (not sigma). Thus eps*L in [3,4] "
-                f"(L=6-8 fm at eps=100 MeV) only gives exp(-m_env*L) = {exp_6fm:.4f} to {exp_8fm:.4f}, "
-                f"whereas m_env*L in [3,4] requires L = {L_req_3:.2f}-{L_req_4:.2f} fm "
-                f"({(L_req_3/6.0)**3:.2f}x spatial volume)."
+                f"Using the Cauchy-pole decay rate m_env = Im(p_kappa) of arXiv:2606.14349 Eqs. (60)-(64), "
+                f"a two-pion pair splitting m_D equally has Im(p_kappa) = {pk_100.imag/100.0:.4f}*sigma "
+                f"at sigma = 100 MeV. Thus the tentative eps*L in [3,4] target (correctly converted to "
+                f"L = 5.92-7.89 fm ~= 6-8 fm in arXiv:2504.16189 Sec. 5.4 line 569, which notes future work "
+                f"is needed) yields exp(-m_env*L) = {exp_6fm:.4f} to {exp_8fm:.4f} at L = 6-8 fm, whereas "
+                f"m_env*L in [3,4] requires L = {L_req_3:.2f}-{L_req_4:.2f} fm "
+                f"({(L_req_3/6.0)**3:.2f}x spatial volume relative to 6-8 fm)."
             ),
         },
     }

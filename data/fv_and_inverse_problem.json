@@ -623,12 +623,13 @@
         }
       ]
     },
-    "correction_to_2504_line569": {
+    "comparison_to_2504_line569_tentative_target": {
       "L_fm_for_m_env_L_eq_3": 11.71,
       "L_fm_for_m_env_L_eq_4": 15.61,
+      "credit": "Finite-volume decay rate m_env = Im(p_kappa) credited to Eqs. (60)-(64) of arXiv:2606.14349 (Bresciani, Bruno & Hansen 2026); offered as suggested refinement E18 (withdrawn as a major erratum) to the tentative eps*L target in arXiv:2504.16189 Sec. 5.4 line 569.",
       "exp_minus_m_env_L_at_6fm": 0.2149,
       "exp_minus_m_env_L_at_8fm": 0.1287,
-      "finding": "Because a two-pion pair splits energy equally, the Cauchy pole lies at Im(p_kappa) = 0.5057*sigma (not sigma). Thus eps*L in [3,4] (L=6-8 fm at eps=100 MeV) only gives exp(-m_env*L) = 0.2149 to 0.1287, whereas m_env*L in [3,4] requires L = 11.71-15.61 fm (7.43x spatial volume).",
+      "finding": "Using the Cauchy-pole decay rate m_env = Im(p_kappa) of arXiv:2606.14349 Eqs. (60)-(64), a two-pion pair splitting m_D equally has Im(p_kappa) = 0.5057*sigma at sigma = 100 MeV. Thus the tentative eps*L in [3,4] target (correctly converted to L = 5.92-7.89 fm ~= 6-8 fm in arXiv:2504.16189 Sec. 5.4 line 569, which notes future work is needed) yields exp(-m_env*L) = 0.2149 to 0.1287 at L = 6-8 fm, whereas m_env*L in [3,4] requires L = 11.71-15.61 fm (7.43x spatial volume relative to 6-8 fm).",
       "pi_pi_m_env_MeV": 50.568,
       "ratio_m_env_over_sigma": 0.5057,
       "sigma_MeV": 100.0,

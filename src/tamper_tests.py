@@ -70,7 +70,8 @@ def validate_bundle(bundle: dict[str, dict]) -> None:
     assert abs(m3["phase_space_uv_audit_2504_eq5_45"]["lorentz_inv_rho_uv_exponent"] - (-4.0)) < 0.02
     assert m3["non_monotonic_cases_count"] >= 10
     assert "wbar_3.1" in m3["benchmarks_wbar"] and "wbar_5.0" in m3["benchmarks_wbar"]
-    assert abs(m3["physical_pdg_2024_benchmark"]["JP_0minus_etap_subtracted"]["extrapolation_windows"]["emin_100MeV"]["rel_err_I_g_quad"]) > 0.10
+    assert abs(m3["illustrative_synthetic_resonance_model"]["JP_0minus_etap_subtracted"]["extrapolation_windows"]["emin_100MeV"]["rel_err_I_g_quad"]) > 0.10
+    assert "model_description" in m3["illustrative_synthetic_resonance_model"]
 
     m4 = bundle["fv_and_inverse_problem.json"]
     assert m4["status"] == "PASS"
@@ -78,10 +79,11 @@ def validate_bundle(bundle: dict[str, dict]) -> None:
     assert len(b26["rows_15"]) == 15
     assert b26["max_rel_diff_tab_rho_A_vs_B"] < 0.01
     assert b26["ni_pole_formula_vs_exact_L12_rel_diff"] < 0.01
-    c25 = m4["dm_mixing_fv_envelopes"]["correction_to_2504_line569"]
+    c25 = m4["dm_mixing_fv_envelopes"]["comparison_to_2504_line569_tentative_target"]
     assert 0.48 < c25["ratio_m_env_over_sigma"] < 0.53
     assert 11.0 < c25["L_fm_for_m_env_L_eq_3"] < 12.5
     assert c25["volume_ratio_L3"] > 6.5
+    assert "2606.14349" in c25["credit"]
     ms = m4["mellin_chebyshev_cs_bounds"]["mellin_tikhonov_scan_w3p5_eps0p5"]
     assert abs(ms[-1]["rel_err_bw"]) < 0.20 and ms[-1]["noise_amp_L2_bw"] > 1e6
     assert m4["mellin_chebyshev_cs_bounds"]["cauchy_schwarz_positivity_transfer"]["pointwise_CS_verified"] is True
@@ -103,9 +105,14 @@ def validate_bundle(bundle: dict[str, dict]) -> None:
     assert len(hit) == 1 and abs(hit[0]["bias_signed"]) < 5e-4 and hit[0]["A_over_NA"] < 1e-3
 
     err = bundle["errata_ledger.json"]
-    assert err["count"] == len(err["entries"]) == 20
-    assert err["severity_counts"] == {"major": 6, "moderate": 7, "minor": 7}
+    assert err["count"] == len(err["entries"]) == 19
+    assert err["severity_counts"] == {"major": 5, "moderate": 7, "minor": 7}
     assert all(e["literal_verified"] is True for e in err["entries"])
+    assert all(e["id"] != "E18" for e in err["entries"])
+    assert err["suggested_refinement_count"] == len(err["suggested_refinements"]) == 1
+    assert err["suggested_refinements"][0]["id"] == "E18"
+    assert err["suggested_refinements"][0]["status"] == "withdrawn_as_erratum_offered_as_suggested_refinement"
+    assert err["suggested_refinements"][0]["literal_verified"] is True
 
 
 def run_tamper_tests(bundle: dict[str, dict]) -> int:
@@ -121,7 +128,7 @@ def run_tamper_tests(bundle: dict[str, dict]) -> int:
     def t10(b): b["coupled_kmatrix_uncertainty.json"]["phase_space_uv_audit_2504_eq5_45"]["pub_rho_uv_exponent"] = -4.0
     def t11(b): b["coupled_kmatrix_uncertainty.json"]["non_monotonic_cases_count"] = 0
     def t12(b): b["fv_and_inverse_problem.json"]["benchmark_2606_14349"]["max_rel_diff_tab_rho_A_vs_B"] = 0.25
-    def t13(b): b["fv_and_inverse_problem.json"]["dm_mixing_fv_envelopes"]["correction_to_2504_line569"]["ratio_m_env_over_sigma"] = 1.0
+    def t13(b): b["fv_and_inverse_problem.json"]["dm_mixing_fv_envelopes"]["comparison_to_2504_line569_tentative_target"]["ratio_m_env_over_sigma"] = 1.0
     def t14(b): b["phenom_audit.json"]["table1_pdg_2024_audit"]["jp_mismatches"] = []
     def t15(b): b["hlt_cpp_results.json"]["runs"][0]["bias_signed"] = 999.0; b["hlt_cpp_results.json"]["total_runs"] = 119
     def t16(b): b["errata_ledger.json"]["entries"][0]["literal_verified"] = False

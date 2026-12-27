@@ -1,6 +1,6 @@
 === PC-014560 DETERMINISTIC VERIFICATION ===
 [1/5] Pure-stdlib errata ledger validation
-ERRATA_LEDGER_VALIDATED=20/20 major=6 moderate=7 minor=7
+ERRATA_LEDGER_VALIDATED=19/19 major=5 moderate=7 minor=7 suggested_refinements=1 (withdrawn_from_errata=E18)
 [2/5] Verify committed certified data schemas and quantitative invariants
 DATA_SCHEMA_AND_INVARIANTS=PASS
 [3/5] Check Python bytecode and clean repo hygiene
